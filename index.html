@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寒假延期</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  body {
+    background: #3B3C41;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+    padding: 20px;
+  }
+  .page {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+  }
+  .page.active {
+    display: flex;
+  }
+  .btn {
+    background: #64A8D9;
+    color: #fff;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  input {
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+    width: 260px;
+  }
+  .option {
+    background: #64A8D9;
+    color: #fff;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 10px;
+    width: 340px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .small-text {
+    font-size: 12px;
+    color: #ccc;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="page active" id="page1">
+  <button class="btn" onclick="goPage(2)">确认延期</button>
+</div>
+
+<div class="page" id="page2">
+  <button class="btn" onclick="goPage(3)">再次确认</button>
+</div>
+
+<div class="page" id="page3">
+  <div>输入你的网名，寒假自动到账</div>
+  <input id="nickname" placeholder="请输入网名">
+  <button class="btn" onclick="checkNick()">输入完成</button>
+</div>
+
+<div class="page" id="page4">
+  <button class="btn" onclick="startPlay()">再次确认</button>
+  <button class="btn" id="btnListen" style="display:none;">我已听完</button>
+</div>
+
+<div class="page" id="page5">
+  <div>刚刚那首歌叫什么？</div>
+  <button class="option" onclick="chooseA()">A. Don't Look Back in Anger (Remastered)</button>
+  <button class="option" onclick="chooseOther()">B. Don't Look Back in Anger</button>
+  <button class="option" onclick="chooseOther()">C. Don't Look Back in Anger (live)</button>
+</div>
+
+<div class="page" id="page6">
+  <div id="msg">很遗憾你选错了，延期失败，祝你上学开心～</div>
+  <div class="small-text" id="pin" style="display:none;">有品</div>
+</div>
+
+<audio id="bgm" src="https://audio.fukit.cn/autoupload/f/pjwdvy1tGQqYZk6Al1SL2Wbm01ui_uoJMG9OGUuACUMXXCK0EeRkfAkZ77sTS8YJ/20260228/QGjG/Oasis_-_Dont_Look_Back_in_Anger_%28Remastered%29.mp3" referrerpolicy="no-referrer">
+
+<script>
+  let listenTimes = 0;
+  const au = document.getElementById('bgm');
+
+  function goPage(n) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page'+n).classList.add('active');
+  }
+
+  function checkNick() {
+    const v = document.getElementById('nickname').value.trim();
+    if (!v) { alert('请输入网名'); return; }
+    goPage(4);
+  }
+
+  function startPlay() {
+    listenTimes = 0;
+    au.currentTime = 0;
+    au.play();
+    document.getElementById('btnListen').style.display = 'block';
+    document.getElementById('btnListen').onclick = () => {
+      listenTimes++;
+      if (listenTimes >= 3) endAudio();
+    };
+    au.onended = endAudio;
+  }
+
+  function endAudio() {
+    au.pause();
+    goPage(5);
+  }
+
+  function chooseA() {
+    document.getElementById('msg').innerText = '很遗憾，延期失败，祝你上学开心～';
+    document.getElementById('pin').style.display = 'block';
+    goPage(6);
+  }
+
+  function chooseOther() {
+    document.getElementById('msg').innerText = '很遗憾你选错了，延期失败，祝你上学开心～';
+    document.getElementById('pin').style.display = 'none';
+    goPage(6);
+  }
+</script>
+</body>
+</html>
