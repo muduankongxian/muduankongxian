@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>寒假延期</title>
+<style>
+  *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+  }
+  body{
+    background:#3B3C41;
+    color:#fff;
+    font-family:Arial,sans-serif;
+    text-align:center;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+  }
+  .page{
+    display:none;
+    width:100%;
+  }
+  .page.active{
+    display:block;
+  }
+  .btn{
+    background:#64A8D9;
+    color:#fff;
+    border:none;
+    padding:14px 28px;
+    font-size:16px;
+    border-radius:8px;
+    margin:12px;
+    cursor:pointer;
+  }
+  input{
+    padding:10px;
+    font-size:16px;
+    width:80%;
+    max-width:300px;
+    margin:10px 0;
+    border-radius:6px;
+    border:none;
+  }
+  .tip{
+    font-size:12px;
+    color:#ccc;
+    margin-top:6px;
+  }
+</style>
+</head>
+<body>
+
+<div class="page active" id="p1">
+  <button class="btn" onclick="go(2)">确认延期</button>
+</div>
+
+<div class="page" id="p2">
+  <button class="btn" onclick="go(3)">再次确认</button>
+</div>
+
+<div class="page" id="p3">
+  <p>输入你的网名，寒假自动到账</p>
+  <input id="name" type="text" placeholder="请输入">
+  <button class="btn" onclick="checkName()">输入完成</button>
+</div>
+
+<div class="page" id="p4">
+  <button class="btn" onclick="startAudio()">再次确认</button>
+  <button class="btn" onclick="addCount()" style="display:none;" id="heard">我已听完</button>
+</div>
+
+<div class="page" id="p5">
+  <p>刚刚那首歌是谁唱的?</p>
+  <button class="btn" onclick="ans('A')">A.李世民</button>
+  <button class="btn" onclick="ans('B')">B.豆包</button>
+  <button class="btn" onclick="ans('C')">C.郗鸿轩</button>
+</div>
+
+<div class="page" id="p6">
+  <p>很遗憾你选错了，延期失败，祝你上学开心～</p>
+</div>
+
+<div class="page" id="p7">
+  <p>很遗憾，延期失败，祝你上学开心～</p>
+  <p class="tip">唱跳俱佳这一块</p>
+</div>
+
+<audio id="audio">
+
+<script>
+  let audio = document.getElementById('audio');
+  audio.src = "https://audio.fukit.cn/autoupload/f/pjwdvy1tGQqYZk6Al1SL2Wbm01ui_uoJMG9OGUuACUMXXCK0EeRkfAkZ77sTS8YJ/20260228/RqqV/%E7%AC%AC%E4%BA%8C%E9%A6%96%E6%99%9A%E5%A4%9C%E5%BE%AE%E9%9B%A8%E9%97%AE%E6%B5%B7%E6%A3%A0.mp3";
+  let count = 0;
+
+  function go(n) {
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById('p'+n).classList.add('active');
+  }
+
+  function checkName() {
+    let val = document.getElementById('name').value.trim();
+    if(val) go(4);
+  }
+
+  function startAudio() {
+    audio.currentTime = 0;
+    audio.play();
+    document.getElementById('heard').style.display = 'inline-block';
+    audio.onended = () => {
+      audio.pause();
+      go(5);
+    };
+  }
+
+  function addCount() {
+    count++;
+    if(count >=3) {
+      audio.pause();
+      go(5);
+    }
+  }
+
+  function ans(t) {
+    audio.pause();
+    if(t=='A' || t=='B') {
+      go(6);
+    } else {
+      go(7);
+    }
+  }
+</script>
+</body>
+</html>
